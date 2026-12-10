@@ -60,6 +60,11 @@ function assertGate(entry: string): void {
   if (!/\S/.test(entry)) {
     throw new Error("entry fails the gate: entry is whitespace-only");
   }
+  // No character of the 500 may be wasted on padding: a leading or
+  // trailing space would be read by the judge as part of the letter.
+  if (entry !== entry.trim()) {
+    throw new Error("entry fails the gate: leading or trailing whitespace");
+  }
   if (entry.includes("\r")) {
     throw new Error("entry must not contain a carriage return");
   }
